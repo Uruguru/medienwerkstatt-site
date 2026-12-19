@@ -89,5 +89,14 @@
       <a href="imprint.html">Contact &amp; provider information</a>
     </nav>
   </footer>
+<script>
+  // TikTok-Login vom Leitstand (state "pc-…"): sofort zurueck zum Leitstand auf diesem PC
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if ((q.get("state") || "").indexOf("pc-") === 0) {
+      location.replace("http://localhost:5151/einrichten/tiktok/callback" + location.search);
+    }
+  })();
+</script>
 </body>
 </html>

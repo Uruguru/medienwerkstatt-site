@@ -13,7 +13,10 @@
   </main>
   <script>
     const params = new URLSearchParams(location.search);
-    if (params.get("code") && params.get("state")) {
+    // Anmeldung vom eigenen PC (state beginnt mit "pc-"): sofort zurueck in den Leitstand, nichts kopieren
+    if ((params.get("state") || "").startsWith("pc-")) {
+      location.replace("http://localhost:5151/einrichten/tiktok/callback" + location.search);
+    } else if (params.get("code") && params.get("state")) {
       document.getElementById("ok").hidden = false;
       const field = document.getElementById("address");
       field.value = location.href;

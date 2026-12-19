@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Ruecksprung fuer den Instagram-Login der Medienwerkstatt (Weiterleitungs-URL der Meta-App).
+     Meta nimmt nur https-Adressen; diese Seite schickt Code und state sofort an den Leitstand auf
+     demselben PC (localhost). Statisch, laedt nichts nach. Der Code allein nuetzt ohne App-Geheimcode niemandem. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Instagram – zurück zum Leitstand</title>
+<style>body { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 3rem auto; padding: 0 16px; }</style>
+</head>
+<body>
+<h1>Einen Moment …</h1>
+<p>Zurück zum Leitstand. Falls nichts passiert: <a id="weiter" href="http://localhost:5151/einrichten#plattform-instagram">hier weiter</a>.</p>
+<script>
+  const ziel = "http://localhost:5151/einrichten/login/instagram/callback" + location.search;
+  document.getElementById("weiter").href = ziel;
+  location.replace(ziel);
+</script>
+</body>
+</html>
